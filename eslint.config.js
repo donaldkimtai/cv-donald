@@ -20,4 +20,12 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Vercel Edge Functions run server-side, not in the browser —
+    // they get Node's `process.env` plus Web-standard globals (fetch, Response).
+    files: ['api/**/*.ts'],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
+    },
+  },
 ])
