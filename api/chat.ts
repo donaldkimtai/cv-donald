@@ -1,9 +1,34 @@
-import { buildSystemPrompt } from './_lib/systemPrompt'
+import { buildSystemPrompt, buildFallbackSystemPrompt } from './_lib/systemPrompt'
 import { streamGeminiText, type ChatMessage } from './_lib/llm'
+import { retrieveContext } from './_lib/retrieval'
 
 export const config = { runtime: 'edge' }
 
 const MAX_MESSAGE_LENGTH = 2000
+const RETRIEVAL_TIMEOUT_MS = 3000
+
+/**
+ * Retrieval adds two new network calls (Gemini embed + Supabase RPC) to a
+ * request path that didn't have them in Phase 1. If either is slow or down,
+ * "briefly less-targeted answer" beats "widget shows an error because
+ * Supabase hiccupped" — so on timeout/error we fall back to Phase 1's
+ * full-CV-dump prompt instead of failing the request. Logged server-side
+ * only (Vercel function logs), never surfaced to the visitor.
+ */
+async function getSystemPrompt(userMessage: string): Promise<string> {
+  try {
+    const chunks = await Promise.race([
+      retrieveContext(userMessage),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('Retrieval timed out')), RETRIEVAL_TIMEOUT_MS),
+      ),
+    ])
+    return buildSystemPrompt(chunks)
+  } catch (err) {
+    console.error('[chat] retrieval failed, falling back to full profile prompt:', err)
+    return buildFallbackSystemPrompt()
+  }
+}
 
 function isValidMessages(value: unknown): value is ChatMessage[] {
   return (
@@ -47,7 +72,7 @@ export default async function handler(req: Request): Promise<Response> {
     })
   }
 
-  const systemPrompt = buildSystemPrompt()
+  const systemPrompt = await getSystemPrompt(lastMessage.content)
   const encoder = new TextEncoder()
 
   const stream = new ReadableStream<Uint8Array>({

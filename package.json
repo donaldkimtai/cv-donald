@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:api": "dotenv -e .env.local -- vercel dev",
+    "ingest:profile": "dotenv -e .env.local -- tsx scripts/ingest/run.ts",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -39,6 +40,7 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "tailwindcss": "^4.1.18",
+    "tsx": "^4.23.13",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vercel": "^59.20.0",
