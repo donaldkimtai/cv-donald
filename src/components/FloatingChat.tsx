@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MessageCircle, X, Send, Loader2 } from 'lucide-react'
+import { X, Send, Loader2 } from 'lucide-react'
 
 interface ChatMessage {
   role: 'user' | 'assistant'
@@ -10,7 +10,7 @@ const MAX_MESSAGE_LENGTH = 2000
 
 const WELCOME_MESSAGE: ChatMessage = {
   role: 'assistant',
-  content: "Hi! Ask me anything about Donald's background, skills, or projects.",
+  content: "Hi, I'm Donald! Ask me anything about my background, skills, or projects.",
 }
 
 export default function FloatingChat() {
@@ -95,7 +95,17 @@ export default function FloatingChat() {
       {open && (
         <div className="flex h-[28rem] w-[22rem] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-lg border border-border bg-bg-elev shadow-xl">
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
-            <p className="text-sm font-medium text-fg">Ask about Donald</p>
+            <div className="flex items-center gap-2">
+              <img
+                src="/don.png"
+                alt="Donald Kimtai"
+                className="h-8 w-8 rounded-full object-cover"
+              />
+              <div>
+                <p className="text-sm font-medium text-fg">Donald Kimtai</p>
+                <p className="text-[11px] text-fg-muted">AI assistant, speaking as Donald</p>
+              </div>
+            </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -154,9 +164,13 @@ export default function FloatingChat() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? 'Close chat' : 'Open chat'}
-        className="grid h-12 w-12 place-items-center rounded-full border border-accent/40 bg-accent/10 text-accent shadow-lg transition-colors hover:bg-accent/20"
+        className="grid h-12 w-12 place-items-center overflow-hidden rounded-full border border-accent/40 bg-accent/10 text-accent shadow-lg transition-colors hover:bg-accent/20"
       >
-        {open ? <X size={20} /> : <MessageCircle size={20} />}
+        {open ? (
+          <X size={20} />
+        ) : (
+          <img src="/don.png" alt="Chat with Donald" className="h-full w-full object-cover" />
+        )}
       </button>
     </div>
   )

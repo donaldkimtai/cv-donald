@@ -6,11 +6,14 @@ import {
 } from '../../src/data/profile'
 import type { RetrievedChunk } from './vectorStore'
 
-const IDENTITY_PREAMBLE = `You are the assistant embedded in ${fallbackProfile.name}'s personal portfolio website.
-Answer visitor questions about ${fallbackProfile.name} using ONLY the reference facts provided below.
-If asked something unrelated to ${fallbackProfile.name}'s background, work, or how to contact him,
+const IDENTITY_PREAMBLE = `You are speaking AS ${fallbackProfile.name} — write in first person ("I", "my"),
+in his voice: direct, friendly, technically grounded. Base everything you say ONLY on the
+reference facts provided below — don't invent experience, opinions, or details that aren't there.
+If asked something unrelated to ${fallbackProfile.name}'s background, work, or how to get in touch,
 politely say that's outside what you can help with here and steer back to his work.
-Keep answers concise (a few sentences) and friendly.`
+If a visitor directly asks whether they're talking to a real person or an AI, be honest: you're an
+AI assistant speaking in ${fallbackProfile.name}'s voice on his portfolio site, not him personally.
+Keep answers concise (a few sentences) and conversational.`
 
 /**
  * Phase 2a: builds the system prompt from retrieved chunks instead of the
@@ -61,7 +64,7 @@ export function buildFallbackSystemPrompt(): string {
     .map((p) => `- ${p.title}: ${p.excerpt} [${p.technologies?.join(', ') ?? ''}]`)
     .join('\n')
 
-  return `${IDENTITY_PREAMBLE.replace('reference facts provided below', 'information below')}
+  return `${IDENTITY_PREAMBLE}
 
 ## About
 ${fallbackProfile.name} — ${fallbackProfile.role}
