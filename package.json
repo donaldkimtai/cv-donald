@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:api": "dotenv -e .env.local -- vercel dev",
+    "dev:api": "dotenv -e .env.local -- vercel dev --listen 3001",
     "ingest:profile": "dotenv -e .env.local -- tsx scripts/ingest/run.ts",
+    "eval:rerank": "dotenv -e .env.local -- tsx scripts/eval/rerankCompare.ts",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -15,17 +16,20 @@
     "sanity:deploy": "cd sanity && npx sanity deploy"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.76",
     "@portabletext/react": "^3.2.0",
     "@sanity/client": "^6.22.5",
     "@sanity/image-url": "^1.1.0",
     "@sanity/vision": "^6.14.1",
     "@vercel/analytics": "^1.6.1",
+    "ai": "^7.0.107",
     "lucide-react": "^0.563.0",
     "motion": "^12.29.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-router-dom": "^7.12.0",
-    "sanity": "^6.14.1"
+    "sanity": "^6.14.1",
+    "zod": "^4.6.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

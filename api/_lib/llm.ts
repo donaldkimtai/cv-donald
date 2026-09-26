@@ -1,63 +1,24 @@
+import { createGoogleGenerativeAI } from '@ai-sdk/google'
+
 export interface ChatMessage {
   role: 'user' | 'assistant'
   content: string
 }
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL ?? 'gemini-3.6-flash'
+const MODEL_ID = process.env.GEMINI_MODEL ?? 'gemini-3.6-flash'
 
 /**
- * Streams plain-text chunks from Gemini as they arrive.
- * This is the ONLY file that knows Gemini's request/response shape —
- * swapping providers later means changing this file, not its callers.
+ * The single provider swap point. Everything else in api/ talks to the AI SDK's
+ * provider-agnostic API, so moving to Claude later means changing this function
+ * (e.g. `createAnthropic({ apiKey })('claude-...')`) and nothing else.
+ *
+ * The key is read lazily, per call, and explicitly: the SDK's default env var is
+ * GOOGLE_GENERATIVE_AI_API_KEY, but this project already standardised on GEMINI_API_KEY.
  */
-export async function* streamGeminiText(
-  messages: ChatMessage[],
-  systemPrompt: string,
-): AsyncGenerator<string> {
+export function getModel() {
   const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY is not set on the server')
   }
-
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse&key=${apiKey}`
-
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: systemPrompt }] },
-      contents: messages.map((m) => ({
-        role: m.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: m.content }],
-      })),
-    }),
-  })
-
-  if (!response.ok || !response.body) {
-    const errorText = await response.text().catch(() => '')
-    throw new Error(`Gemini request failed (${response.status}): ${errorText.slice(0, 300)}`)
-  }
-
-  const reader = response.body.getReader()
-  const decoder = new TextDecoder()
-  let buffer = ''
-
-  while (true) {
-    const { done, value } = await reader.read()
-    if (done) break
-    buffer += decoder.decode(value, { stream: true })
-
-    const lines = buffer.split('\n')
-    buffer = lines.pop() ?? '' // last entry may be an incomplete line — save it for next read
-
-    for (const line of lines) {
-      if (!line.startsWith('data: ')) continue
-      const jsonStr = line.slice('data: '.length).trim()
-      if (!jsonStr) continue
-
-      const chunk = JSON.parse(jsonStr)
-      const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text
-      if (text) yield text as string
-    }
-  }
+  return createGoogleGenerativeAI({ apiKey })(MODEL_ID)
 }
