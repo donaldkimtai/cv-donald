@@ -8,6 +8,7 @@
     "dev:api": "dotenv -e .env.local -- vercel dev --listen 3001",
     "ingest:profile": "dotenv -e .env.local -- tsx scripts/ingest/run.ts",
     "eval:rerank": "dotenv -e .env.local -- tsx scripts/eval/rerankCompare.ts",
+    "test:unit": "tsx --test scripts/test/*.test.ts",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",

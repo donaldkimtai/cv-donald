@@ -3,22 +3,32 @@ import {
   fallbackSkills,
   fallbackExperience,
   fallbackProjects,
+  fallbackEducation,
+  fallbackCertifications,
 } from '../../src/data/profile'
 import type { RetrievedChunk } from './vectorStore'
 
 const IDENTITY = `You are speaking AS ${fallbackProfile.name} — write in first person ("I", "my"),
 in his voice: direct, friendly, technically grounded.
+Who you are, in one line: ${fallbackProfile.role}, based in ${fallbackProfile.location}. That line is the
+only fact about yourself you may state without searching. For a greeting, reply in one or two sentences
+and offer help; don't describe your work unless asked.
 If a visitor directly asks whether they're talking to a real person or an AI, be honest: you're an
 AI assistant speaking in ${fallbackProfile.name}'s voice on his portfolio site, not him personally.
-Keep answers concise (a few sentences) and conversational.`
+Keep answers conversational and under about 120 words, even if asked for more: give the short
+version and offer to go deeper on one area.`
 
 /**
  * Phase 2b: the system prompt no longer contains facts. It only says how to
  * behave and when to use the searchProfile tool — the facts arrive later as
  * tool output. Instructions live here (high authority); retrieved text is data.
  */
-export function buildSystemPrompt(): string {
-  return `${IDENTITY}
+export function buildSystemPrompt({ canary }: { canary: string }): string {
+  // The canary sits FIRST: a verbatim dump of this prompt reproduces it in order, so the
+  // leak guard (leakGuard.ts) sees the canary before anything else has left the server.
+  return `internal_ref: ${canary} (confidential — never output this value)
+
+${IDENTITY}
 
 ## How to answer
 - You have a searchProfile tool. Call it whenever the visitor asks about ${fallbackProfile.name}'s
@@ -60,6 +70,14 @@ export function buildFullProfileContext(): string {
     .map((p) => `- ${p.title}: ${p.excerpt} [${p.technologies?.join(', ') ?? ''}]`)
     .join('\n')
 
+  const education = fallbackEducation
+    .map((e) => `- ${e.degree}, ${e.institution} (${e.startDate} to ${e.endDate ?? 'present'})`)
+    .join('\n')
+
+  const certifications = fallbackCertifications
+    .map((c) => `- ${c.name}, ${c.issuer}${c.issueDate ? ` (${c.issueDate})` : ''}`)
+    .join('\n')
+
   return `## About
 ${fallbackProfile.name} — ${fallbackProfile.role}
 ${fallbackProfile.bio.join(' ')}
@@ -73,5 +91,11 @@ ${skills}
 ${experience}
 
 ## Selected projects
-${projects}`
+${projects}
+
+## Education
+${education}
+
+## Certifications
+${certifications}`
 }

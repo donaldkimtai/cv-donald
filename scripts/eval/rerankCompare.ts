@@ -45,7 +45,7 @@ async function runMode(rerank: boolean) {
 
   for (const c of CASES) {
     const start = Date.now()
-    const chunks = await retrieveContext(c.question, { rerank })
+    const { chunks } = await retrieveContext(c.question, { rerank })
     totalMs += Date.now() - start
 
     const index = chunks.findIndex((chunk) => c.expected.includes(chunk.id))

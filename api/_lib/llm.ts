@@ -5,7 +5,7 @@ export interface ChatMessage {
   content: string
 }
 
-const MODEL_ID = process.env.GEMINI_MODEL ?? 'gemini-3.6-flash'
+export const MODEL_ID = process.env.GEMINI_MODEL ?? 'gemini-3.6-flash'
 
 /**
  * The single provider swap point. Everything else in api/ talks to the AI SDK's

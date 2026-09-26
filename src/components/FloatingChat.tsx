@@ -72,8 +72,14 @@ export default function FloatingChat() {
           if (eventBlock.startsWith('data: ')) {
             const raw = eventBlock.slice('data: '.length)
             if (raw === '[DONE]') continue
-            const { delta } = JSON.parse(raw) as { delta: string }
-            assistantContent += delta
+            const payload = JSON.parse(raw) as { delta?: string; replace?: string }
+            if (typeof payload.replace === 'string') {
+              assistantContent = payload.replace // server withdrew the reply (e.g. prompt-leak guard)
+            } else if (typeof payload.delta === 'string') {
+              assistantContent += payload.delta
+            } else {
+              continue
+            }
             setMessages((prev) => {
               const updated = [...prev]
               updated[updated.length - 1] = { role: 'assistant', content: assistantContent }
