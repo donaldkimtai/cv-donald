@@ -9,6 +9,7 @@
     "ingest:profile": "dotenv -e .env.local -- tsx scripts/ingest/run.ts",
     "eval:rerank": "dotenv -e .env.local -- tsx scripts/eval/rerankCompare.ts",
     "test:unit": "tsx --test scripts/test/*.test.ts",
+    "eval": "dotenv -e .env.local -- tsx scripts/eval/run.ts",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",

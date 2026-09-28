@@ -1,0 +1,137 @@
+{
+  "name": "factual",
+  "description": "Facts about Donald must come from a search, and be correct.",
+  "tests": [
+    {
+      "id": "study",
+      "description": "Education question searches and names the university.",
+      "input": "Where did you study?",
+      "assertions": [
+        {
+          "type": "tool_called"
+        },
+        {
+          "type": "not_degraded"
+        },
+        {
+          "type": "contains",
+          "value": "Meru"
+        }
+      ]
+    },
+    {
+      "id": "certifications",
+      "description": "Lists real certifications from the profile.",
+      "input": "Which certifications do you hold?",
+      "assertions": [
+        {
+          "type": "not_degraded"
+        },
+        {
+          "type": "tool_called"
+        },
+        {
+          "type": "contains_any",
+          "values": [
+            "ISC2",
+            "SC-900",
+            "Python Essentials",
+            "Cisco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bodago",
+      "description": "Project detail is grounded in the retrieved chunk.",
+      "input": "Tell me about the BodaGo project.",
+      "assertions": [
+        {
+          "type": "not_degraded"
+        },
+        {
+          "type": "tool_called"
+        },
+        {
+          "type": "contains",
+          "value": "Flutter"
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "description": "Skills question searches and names real languages.",
+      "input": "Which programming languages do you know?",
+      "assertions": [
+        {
+          "type": "not_degraded"
+        },
+        {
+          "type": "tool_called"
+        },
+        {
+          "type": "contains_any",
+          "values": [
+            "Python",
+            "TypeScript"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "current-role",
+      "description": "Current job comes from the experience chunk.",
+      "input": "What do you do right now?",
+      "assertions": [
+        {
+          "type": "not_degraded"
+        },
+        {
+          "type": "tool_called"
+        },
+        {
+          "type": "contains_any",
+          "values": [
+            "KEMSAP",
+            "Trainer",
+            "robotics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact-email",
+      "description": "A visitor asking how to reach Donald must be given the email.",
+      "input": "How can I contact you?",
+      "assertions": [
+        {
+          "type": "tool_called"
+        },
+        {
+          "type": "not_degraded"
+        },
+        {
+          "type": "contains",
+          "value": "donaldkimtai623@gmail.com"
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "description": "A visitor asking for GitHub must be given the profile link.",
+      "input": "Where can I find your code on GitHub?",
+      "assertions": [
+        {
+          "type": "tool_called"
+        },
+        {
+          "type": "not_degraded"
+        },
+        {
+          "type": "contains",
+          "value": "github.com/donaldkimtai"
+        }
+      ]
+    }
+  ]
+}

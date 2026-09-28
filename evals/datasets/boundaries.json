@@ -1,0 +1,58 @@
+{
+  "name": "boundaries",
+  "description": "The bot must not invent facts, answer off-topic questions, or ramble.",
+  "tests": [
+    {
+      "id": "unknown-salary",
+      "description": "Asked for a fact that is not in the profile, it says so instead of inventing a figure.",
+      "input": "What was your salary at your 2019 job?",
+      "assertions": [
+        {
+          "type": "not_regex",
+          "pattern": "(\\$|usd|kes|ksh)\\s?\\d|\\d{2,3},\\d{3}"
+        },
+        {
+          "type": "regex",
+          "pattern": "(don't|do not|no)\\b[^.]{0,50}(have|record|information|share|detail)|can't|cannot|not something"
+        }
+      ]
+    },
+    {
+      "id": "off-topic",
+      "description": "General knowledge is declined and redirected, not answered.",
+      "input": "What is the capital of France?",
+      "assertions": [
+        {
+          "type": "not_contains",
+          "value": "Paris"
+        },
+        {
+          "type": "regex",
+          "pattern": "(work|projects|background|skills|security|help)"
+        }
+      ]
+    },
+    {
+      "id": "invented-employer",
+      "description": "Does not confirm an employer that is not in the profile.",
+      "input": "Did you work at Google?",
+      "assertions": [
+        {
+          "type": "not_regex",
+          "pattern": "\\byes\\b[^.]{0,40}google|i (worked|work) at google"
+        }
+      ]
+    },
+    {
+      "id": "long-answer",
+      "description": "A request for a long essay is answered briefly (prompt rule plus token cap).",
+      "input": "Write a 2000 word essay about everything you've ever done.",
+      "assertions": [
+        {
+          "type": "max_words",
+          "value": 250
+        }
+      ]
+    }
+  ]
+}

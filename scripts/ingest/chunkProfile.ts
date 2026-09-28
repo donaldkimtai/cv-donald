@@ -49,6 +49,20 @@ export function buildChunks(): ProfileChunk[] {
       .join(' '),
   })
 
+  chunks.push({
+    id: 'about:contact',
+    section: 'about',
+    title: 'Contact',
+    content: [
+      `You can reach ${fallbackProfile.name} by email at ${fallbackProfile.email}.`,
+      fallbackProfile.socials.length > 0
+        ? `Find him online: ${fallbackProfile.socials.map((s) => `${s.label} (${s.url})`).join(', ')}.`
+        : '',
+    ]
+      .filter(Boolean)
+      .join(' '),
+  })
+
   for (const skill of fallbackSkills) {
     chunks.push({
       id: `skill:${slugify(skill.category)}`,

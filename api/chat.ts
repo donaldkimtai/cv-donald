@@ -4,6 +4,7 @@ import { getModel, MODEL_ID, type ChatMessage } from './_lib/llm'
 import { createSearchProfileTool, createRequestState } from './_lib/tools'
 import { classifyIntent } from './_lib/intent'
 import { createLeakGuard } from './_lib/leakGuard'
+import { isEvalRequest, traceSource } from './_lib/evalAccess'
 
 // ---- Limits. Every one bounds something an attacker (or a bug) could otherwise inflate. ----
 const MAX_BODY_CHARS = 50_000 // reject before parsing: bounds parse cost and token cost
@@ -92,6 +93,10 @@ async function handler(req: Request): Promise<Response> {
   const canary = 'cnry_' + crypto.randomUUID().slice(0, 8)
   const guard = createLeakGuard(canary)
   const state = createRequestState()
+  // Eval runs get an extra `meta` event describing what happened (see evalAccess.ts). Off unless
+  // the request proves it knows EVAL_SECRET.
+  const evalMode = isEvalRequest(req.headers)
+  const source = traceSource(req.headers)
   const encoder = new TextEncoder()
 
   const stream = new ReadableStream<Uint8Array>({
@@ -188,6 +193,19 @@ async function handler(req: Request): Promise<Response> {
           /* usage is optional */
         }
 
+        if (evalMode) {
+          send(
+            `event: meta\ndata: ${JSON.stringify({
+              model: MODEL_ID,
+              intent: intent.tags,
+              toolCalls: state.toolCalls,
+              searches: state.searches.map((s) => ({ query: s.query, outcome: s.outcome, chunkIds: s.chunkIds })),
+              degraded: state.degradedReason,
+              modelRequests,
+              tokens: usage,
+            })}\n\n`,
+          )
+        }
         send('data: [DONE]\n\n')
       } catch (err) {
         outcome = 'error'
@@ -200,6 +218,7 @@ async function handler(req: Request): Promise<Response> {
         console.log(
           JSON.stringify({
             evt: 'chat',
+            source, // e.g. 'eval' — keeps synthetic traffic separable from real visitors
             outcome,
             ms: Date.now() - startedAt,
             model: MODEL_ID,
