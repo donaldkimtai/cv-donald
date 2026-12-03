@@ -51,7 +51,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="container-page py-12 sm:py-16">
+      <section className="section-band">
+        <div className="container-page py-12 sm:py-16">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading {...content.home.projectsHeading} />
           <Link
@@ -65,6 +66,7 @@ export default function HomePage() {
           {projectsToShow.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
+        </div>
         </div>
       </section>
 
@@ -91,7 +93,7 @@ export default function HomePage() {
         )}
       </section>
 
-      <section className="container-page pb-16">
+      <section className="container-page pb-16 pt-4">
         <div className="relative overflow-hidden rounded-2xl border border-accent/30 bg-gradient-to-br from-accent-soft via-bg-card to-bg-card p-7 sm:p-10">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-xl">
@@ -102,7 +104,7 @@ export default function HomePage() {
             </div>
             <Link
               to="/contact"
-              className="inline-flex w-fit items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+              className="inline-flex w-fit items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
             >
               Get in touch <ArrowRight size={16} />
             </Link>

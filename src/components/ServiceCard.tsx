@@ -29,7 +29,7 @@ export default function ServiceCard({ service }: { service: Service }) {
   return (
     <Link
       to={`/services/${service.slug}`}
-      className="group flex flex-col rounded-xl border border-border bg-bg-card p-5 transition-colors hover:border-accent/40"
+      className="group flex flex-col card-soft p-5"
     >
       <div className="grid h-10 w-10 place-items-center rounded-lg bg-accent/10 text-accent transition-colors group-hover:bg-accent/20">
         <Icon size={18} aria-hidden />

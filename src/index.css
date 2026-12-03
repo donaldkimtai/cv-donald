@@ -30,6 +30,8 @@
   --color-accent: #047857;
   --color-accent-hover: #065f46;
   --color-accent-soft: rgba(4, 120, 87, 0.08);
+  --color-accent-2: #0f766e;
+  --color-on-accent: #ffffff;
   --color-amber: #b45309;
   --color-danger: #dc2626;
 
@@ -41,6 +43,30 @@
 @layer base {
   :root {
     color-scheme: light;
+    --dot: rgba(82, 82, 91, 0.18);
+  }
+
+  /* Dark mode follows the device. Only the variables change, so components need no `dark:` classes. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --dot: rgba(161, 161, 170, 0.14);
+      --color-bg: #0f0f11;
+      --color-bg-elev: #18181b;
+      --color-bg-card: #1c1c20;
+      --color-border: #33333a;
+      --color-border-subtle: #26262b;
+      --color-fg: #ededef;
+      --color-fg-muted: #a1a1aa;
+      --color-fg-dim: #8b8b94;
+      --color-accent: #34d399;
+      --color-accent-hover: #6ee7b7;
+      --color-accent-soft: rgba(52, 211, 153, 0.12);
+      --color-accent-2: #2dd4bf;
+      --color-on-accent: #052e22;
+      --color-amber: #fbbf24;
+      --color-danger: #f87171;
+    }
   }
 
   html,
@@ -54,16 +80,14 @@
   }
 
   body {
-    background-image:
-      radial-gradient(60% 60% at 50% 0%, rgba(4, 120, 87, 0.05) 0%, transparent 60%),
-      radial-gradient(50% 60% at 100% 100%, rgba(4, 120, 87, 0.03) 0%, transparent 60%);
-    background-attachment: fixed;
+    background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+    background-size: 24px 24px;
     min-height: 100vh;
   }
 
   ::selection {
     background-color: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-on-accent);
   }
 
   h1,
@@ -109,6 +133,25 @@
   @media (min-width: 768px) {
     padding-inline: 2rem;
   }
+}
+
+@utility card-soft {
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 22%, var(--color-border));
+  background-color: var(--color-bg-card);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+    box-shadow: 0 12px 40px -20px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+}
+
+@utility section-band {
+  border-block: 1px solid var(--color-border-subtle);
+  background-color: color-mix(in srgb, var(--color-bg-elev) 85%, transparent);
 }
 
 @utility shadow-glow {
@@ -182,5 +225,15 @@
   }
   50% {
     transform: translateY(-10px);
+  }
+}
+
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, 24px) scale(1.12);
   }
 }

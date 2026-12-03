@@ -84,7 +84,7 @@ export default function ServiceDetailPage() {
         <Fact title="Price" value={service.price} />
         <Link
           to={`/contact?service=${encodeURIComponent(service.slug)}`}
-          className="inline-flex w-fit items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+          className="inline-flex w-fit items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
         >
           Request this service <ArrowRight size={16} aria-hidden />
         </Link>

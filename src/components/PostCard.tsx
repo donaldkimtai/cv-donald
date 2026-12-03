@@ -13,7 +13,7 @@ export default function PostCard({ post }: { post: Post }) {
     post.coverImageUrl ?? urlFor(post.coverImage)?.width(800).height(450).url() ?? null
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-bg-card transition-colors hover:border-accent/40">
+    <article className="group relative flex flex-col overflow-hidden card-soft">
       {imageUrl && (
         <div className="relative aspect-[16/9] overflow-hidden bg-bg-elev">
           <img

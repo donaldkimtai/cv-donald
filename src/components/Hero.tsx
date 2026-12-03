@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Download, Mail, MapPin, Terminal } from 'lucide-react'
+import RotatingPhrase from './RotatingPhrase'
 import type { Profile } from '../lib/types'
 
 export default function Hero({ profile }: { profile: Profile }) {
@@ -7,21 +8,11 @@ export default function Hero({ profile }: { profile: Profile }) {
     <section className="relative overflow-hidden border-b border-border-subtle">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          backgroundImage:
-            'radial-gradient(800px 400px at 20% 10%, rgba(4,120,87,0.08), transparent 60%), radial-gradient(600px 300px at 80% 30%, rgba(180,83,9,0.05), transparent 60%)',
-        }}
+        className="pointer-events-none absolute -top-32 -left-24 -z-10 h-96 w-96 animate-[glow-drift_9s_ease-in-out_infinite] rounded-full bg-accent/15 blur-3xl motion-reduce:animate-none"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(15,23,42,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.5) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-          maskImage: 'linear-gradient(to bottom, black, transparent)',
-        }}
+        className="pointer-events-none absolute top-10 -right-24 -z-10 h-80 w-80 animate-[glow-drift_12s_ease-in-out_infinite_reverse] rounded-full bg-accent-2/15 blur-3xl motion-reduce:animate-none"
       />
 
       <div className="container-page py-14 sm:py-20 lg:py-24">
@@ -35,11 +26,12 @@ export default function Hero({ profile }: { profile: Profile }) {
             Available for security &amp; engineering work
           </div>
 
-          <h1 className="text-balance font-display text-4xl font-bold leading-[1.05] tracking-tight text-fg sm:text-5xl lg:text-6xl">
-            Hi, I&rsquo;m {profile.name.split(' ')[0]}.
-            <br />
-            <span className="text-accent">I secure</span> &amp;{' '}
-            <span className="text-accent">build</span> the web.
+          <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-fg sm:text-5xl lg:text-[3.25rem]">
+            <span className="mb-2 block text-xl font-medium text-fg-muted sm:text-2xl">
+              Hi, I&rsquo;m {profile.name.split(' ')[0]}
+            </span>
+            I help you
+            <RotatingPhrase />
           </h1>
 
           <p className="max-w-2xl text-lg text-fg-muted sm:text-xl">{profile.tagline}</p>
@@ -56,9 +48,9 @@ export default function Hero({ profile }: { profile: Profile }) {
           <div className="mt-2 flex flex-wrap gap-3">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+              className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
             >
-              Start a project <ArrowRight size={16} />
+              Request a service <ArrowRight size={16} />
             </Link>
             <Link
               to="/projects"

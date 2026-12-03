@@ -75,7 +75,7 @@ export default function AboutPage() {
           {skills.map((skill) => (
             <article
               key={skill.category + (skill._id ?? '')}
-              className="rounded-xl border border-border bg-bg-card p-5"
+              className="card-soft p-5"
             >
               <h3 className="font-display text-base font-semibold tracking-tight text-fg">
                 {skill.category}
@@ -100,7 +100,7 @@ export default function AboutPage() {
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {certs.map((cert) => {
             const inner = (
-              <article className="flex items-start gap-3 rounded-xl border border-border bg-bg-card p-5 transition-colors hover:border-accent/40">
+              <article className="flex items-start gap-3 card-soft p-5">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-accent/10 text-accent">
                   <Award size={16} aria-hidden />
                 </span>
@@ -130,7 +130,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="mt-12 rounded-2xl border border-border bg-bg-card p-6 sm:p-8">
+      <section className="mt-12 card-soft p-6 sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">
@@ -140,7 +140,7 @@ export default function AboutPage() {
           </div>
           <Link
             to="/contact"
-            className="inline-flex w-fit items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+            className="inline-flex w-fit items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
           >
             Contact me <ArrowRight size={16} />
           </Link>

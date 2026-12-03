@@ -135,7 +135,7 @@ export default function FloatingChat() {
                 {m.content || (isStreaming && i === messages.length - 1 ? '…' : '')}
               </div>
             ))}
-            {error && <p className="text-xs text-red-400">{error}</p>}
+            {error && <p className="text-xs text-danger">{error}</p>}
           </div>
 
           <form

@@ -219,6 +219,7 @@ cv-donald/
 
 ## Credits
 
+- Visual style (dotted background, hero glows, gradient headline, tinted cards) inspired by [santifer.io](https://santifer.io).
 - Originally forked from [`santifer/cv-santiago`](https://github.com/santifer/cv-santiago) (MIT) and **completely rewritten** — only the build tooling philosophy carries over.
 - CV / bio content sourced from [`donaldkimtai/donaldkimtai.github.io`](https://github.com/donaldkimtai/donaldkimtai.github.io).
 - Icons by [Lucide](https://lucide.dev). Typography: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) & [DM Sans](https://fonts.google.com/specimen/DM+Sans).

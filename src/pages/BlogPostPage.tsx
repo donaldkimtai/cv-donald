@@ -117,7 +117,7 @@ export default function BlogPostPage() {
         </p>
         <Link
           to="/blog"
-          className="mt-6 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-on-accent"
         >
           <ArrowLeft size={14} /> Back to blog
         </Link>

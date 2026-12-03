@@ -89,7 +89,7 @@ export default function ContactPage() {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.4fr]">
         <aside className="space-y-6">
-          <div className="rounded-xl border border-border bg-bg-card p-6">
+          <div className="card-soft p-6">
             <h3 className="font-display text-base font-semibold text-fg">Direct</h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
@@ -106,7 +106,7 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-border bg-bg-card p-6">
+          <div className="card-soft p-6">
             <h3 className="font-display text-base font-semibold text-fg">Around the web</h3>
             <ul className="mt-4 space-y-3 text-sm">
               {profile.socials.map((s) => {
@@ -127,7 +127,7 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-border bg-bg-card p-6">
+          <div className="card-soft p-6">
             <h3 className="font-display text-base font-semibold text-fg">Currently open to</h3>
             <ul className="mt-4 space-y-2 text-sm text-fg-muted">
               {content.contact.openTo.map((item) => (
@@ -139,7 +139,7 @@ export default function ContactPage() {
 
         <form
           onSubmit={onSubmit}
-          className="rounded-xl border border-border bg-bg-card p-6 sm:p-8"
+          className="card-soft p-6 sm:p-8"
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="flex flex-col gap-1.5 text-sm">
@@ -190,7 +190,7 @@ export default function ContactPage() {
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-bg transition-colors hover:bg-accent-hover disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
             >
               {status === 'loading' ? 'Sending…' : 'Send message'}
               <Send size={14} />
