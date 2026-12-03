@@ -1,8 +1,10 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Github, Linkedin, Mail, MapPin, Send, Twitter, BookOpen, Shield } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import { fallbackProfile, fallbackSiteContent } from '../data/profile'
-import { getProfile, getSiteContent } from '../lib/queries'
+import { getProfile, getServices, getSiteContent } from '../lib/queries'
+import { contactSubject } from '../lib/services'
 import type { Profile, SiteContent } from '../lib/types'
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvgraovk'
@@ -35,6 +37,23 @@ export default function ContactPage() {
       cancelled = true
     }
   }, [])
+
+  const [searchParams] = useSearchParams()
+  const requested = searchParams.get('service')
+  const subjectRef = useRef<HTMLInputElement>(null)
+
+  // Fill the subject once the services arrive, unless the visitor has already typed one.
+  useEffect(() => {
+    if (!requested) return
+    let cancelled = false
+    getServices().then((services) => {
+      const input = subjectRef.current
+      if (!cancelled && input && !input.value) input.value = contactSubject(services, requested)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [requested])
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -147,6 +166,7 @@ export default function ContactPage() {
           <label className="mt-5 flex flex-col gap-1.5 text-sm">
             <span className="font-medium text-fg">Subject</span>
             <input
+              ref={subjectRef}
               name="subject"
               placeholder="What can I help with?"
               className="rounded-md border border-border bg-bg-elev px-3 py-2.5 text-sm text-fg placeholder:text-fg-dim focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"

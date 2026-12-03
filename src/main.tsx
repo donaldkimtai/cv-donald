@@ -1,13 +1,10 @@
 import { StrictMode, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import './index.css'
 import App from './App.tsx'
-import Navbar from './components/Navbar.tsx'
-import Footer from './components/Footer.tsx'
-import ScrollToTop from './components/ScrollToTop.tsx'
-import FloatingChat from './components/FloatingChat.tsx'
+import SiteLayout from './components/SiteLayout.tsx'
 
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
@@ -15,28 +12,9 @@ const BlogPage = lazy(() => import('./pages/BlogPage'))
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const ServicesPage = lazy(() => import('./pages/ServicesPage'))
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'))
 const StudioPage = lazy(() => import('./pages/StudioPage'))
-
-function SiteLayout() {
-  return (
-    <>
-      <Navbar />
-      <main className="min-h-[calc(100vh-4rem)]">
-        <ScrollToTop>
-          <Suspense
-            fallback={
-              <div className="container-page py-32 text-center text-fg-muted">Loading…</div>
-            }
-          >
-            <Outlet />
-          </Suspense>
-        </ScrollToTop>
-      </main>
-      <Footer />
-      <FloatingChat />
-    </>
-  )
-}
 
 const root = document.getElementById('root')!
 
@@ -60,6 +38,8 @@ createRoot(root).render(
         />
         <Route element={<SiteLayout />}>
           <Route path="/" element={<App />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:slug" element={<ServiceDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/blog" element={<BlogPage />} />

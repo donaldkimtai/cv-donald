@@ -1,35 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  Bug,
-  Cloud,
-  Code2,
-  Lock,
-  Search,
-  Shield,
-  Smartphone,
-  Terminal,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Hero from '../components/Hero'
 import SectionHeading from '../components/SectionHeading'
+import ServiceCard from '../components/ServiceCard'
 import ProjectCard from '../components/ProjectCard'
 import PostCard from '../components/PostCard'
 import { fallbackProfile, fallbackServices, fallbackSiteContent } from '../data/profile'
 import { getPosts, getProfile, getProjects, getServices, getSiteContent } from '../lib/queries'
 import type { Post, Profile, Project, Service, SiteContent } from '../lib/types'
-
-const SERVICE_ICONS: Record<string, LucideIcon> = {
-  Bug,
-  Lock,
-  Code2,
-  Smartphone,
-  Cloud,
-  Search,
-  Terminal,
-  Shield,
-}
 
 export default function HomePage() {
   const [profile, setProfile] = useState<Profile>(fallbackProfile)
@@ -66,23 +45,9 @@ export default function HomePage() {
       <section className="container-page py-12 sm:py-16">
         <SectionHeading {...content.home.servicesHeading} />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map(({ slug, icon, title, summary }) => {
-            const Icon = SERVICE_ICONS[icon ?? ''] ?? Shield
-            return (
-              <article
-                key={slug}
-                className="group rounded-xl border border-border bg-bg-card p-5 transition-colors hover:border-accent/40"
-              >
-                <div className="grid h-10 w-10 place-items-center rounded-lg bg-accent/10 text-accent transition-colors group-hover:bg-accent/20">
-                  <Icon size={18} aria-hidden />
-                </div>
-                <h3 className="mt-3 font-display text-base font-semibold tracking-tight text-fg">
-                  {title}
-                </h3>
-                <p className="mt-1.5 text-sm text-fg-muted">{summary}</p>
-              </article>
-            )
-          })}
+          {services.map((s) => (
+            <ServiceCard key={s.slug} service={s} />
+          ))}
         </div>
       </section>
 
