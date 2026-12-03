@@ -4,10 +4,10 @@ import { ArrowRight } from 'lucide-react'
 import Hero from '../components/Hero'
 import AskMeBox from '../components/AskMeBox'
 import SectionHeading from '../components/SectionHeading'
-import ServiceCard from '../components/ServiceCard'
+import ServiceGrid from '../components/ServiceGrid'
 import ProjectCard from '../components/ProjectCard'
 import PostCard from '../components/PostCard'
-import { fallbackProfile, fallbackServices, fallbackSiteContent } from '../data/profile'
+import { fallbackProfile, fallbackSiteContent } from '../data/profile'
 import { getPosts, getProfile, getProjects, getServices, getSiteContent } from '../lib/queries'
 import type { Post, Profile, Project, Service, SiteContent } from '../lib/types'
 
@@ -16,7 +16,7 @@ export default function HomePage() {
   const [content, setContent] = useState<SiteContent>(fallbackSiteContent)
   const [projects, setProjects] = useState<Project[]>([])
   const [posts, setPosts] = useState<Post[]>([])
-  const [services, setServices] = useState<Service[]>(fallbackServices)
+  const [services, setServices] = useState<Service[] | null>()
 
   useEffect(() => {
     let cancelled = false
@@ -47,11 +47,7 @@ export default function HomePage() {
 
       <section className="container-page py-12 sm:py-16">
         <SectionHeading {...content.home.servicesHeading} />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s) => (
-            <ServiceCard key={s.slug} service={s} />
-          ))}
-        </div>
+        <ServiceGrid services={services} className="lg:grid-cols-4" />
       </section>
 
       <section className="section-band">

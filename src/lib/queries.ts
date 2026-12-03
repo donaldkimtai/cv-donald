@@ -21,7 +21,7 @@ import {
   fallbackSiteContent,
   fallbackSkills,
 } from '../data/profile'
-import { SERVICES_QUERY, resolveServices } from './services'
+import { SERVICES_QUERY, loadServiceList } from './services'
 
 const PROFILE_QUERY = /* groq */ `*[_type == "profile"][0]{
   name,
@@ -151,8 +151,10 @@ function mergeHeading(
   return a && a.title ? a : fallback
 }
 
-export async function getServices(): Promise<Service[]> {
-  return resolveServices(await tryFetch<Service[]>(SERVICES_QUERY))
+/** `null` means the services could not be loaded. */
+export function getServices(): Promise<Service[] | null> {
+  const client = sanityConfigured ? sanity : null
+  return loadServiceList(client && (() => client.fetch<Service[]>(SERVICES_QUERY)))
 }
 
 export async function getSiteContent(): Promise<SiteContent> {

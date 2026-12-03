@@ -36,19 +36,37 @@ export function resolveServices(published: Service[] | null): Service[] {
   return usable.length > 0 ? usable : fallbackServices
 }
 
+/**
+ * `fetchPublished` is null when no CMS is configured. A failed fetch returns null, NOT the
+ * defaults: showing replaced offers as current would be wrong.
+ */
+export async function loadServiceList(
+  fetchPublished: (() => Promise<Service[] | null>) | null,
+): Promise<Service[] | null> {
+  if (!fetchPublished) return resolveServices(null)
+  try {
+    return resolveServices(await fetchPublished())
+  } catch (err) {
+    console.warn('[services] could not load:', err)
+    return null
+  }
+}
+
 export type ServiceLookup =
   | { status: 'loading' }
+  | { status: 'unavailable' }
   | { status: 'missing' }
   | { status: 'found'; service: Service }
 
-/** `null` means "not fetched yet", which must never be shown as "not found". */
-export function lookupService(services: Service[] | null, slug: string): ServiceLookup {
-  if (!services) return { status: 'loading' }
+/** `undefined` is "not fetched yet", `null` is "fetch failed". Neither means "not found". */
+export function lookupService(services: Service[] | null | undefined, slug: string): ServiceLookup {
+  if (services === undefined) return { status: 'loading' }
+  if (services === null) return { status: 'unavailable' }
   const service = services.find((s) => s.slug === slug)
   return service ? { status: 'found', service } : { status: 'missing' }
 }
 
 /** The slug comes from the URL, so only a known service's own title is ever returned. */
-export function contactSubject(services: Service[], slug: string | null): string {
-  return services.find((s) => s.slug === slug)?.title ?? ''
+export function contactSubject(services: Service[] | null, slug: string | null): string {
+  return services?.find((s) => s.slug === slug)?.title ?? ''
 }

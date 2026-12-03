@@ -32,7 +32,7 @@ function Fact({ title, value }: { title: string; value?: string }) {
 
 export default function ServiceDetailPage() {
   const { slug = '' } = useParams()
-  const [services, setServices] = useState<Service[] | null>(null)
+  const [services, setServices] = useState<Service[] | null>()
 
   useEffect(() => {
     let cancelled = false
@@ -58,6 +58,17 @@ export default function ServiceDetailPage() {
 
   if (result.status === 'loading') {
     return <div className="container-page py-32 text-center text-fg-muted">Loading…</div>
+  }
+  if (result.status === 'unavailable') {
+    return (
+      <div className="container-page py-32 text-center text-fg-muted">
+        This service couldn&rsquo;t be loaded. Refresh the page, or{' '}
+        <Link to="/contact" className="font-semibold text-accent underline">
+          ask me directly
+        </Link>
+        .
+      </div>
+    )
   }
   if (result.status === 'missing') return <NotFoundPage />
 
