@@ -5,6 +5,7 @@ import type {
   Post,
   Profile,
   Project,
+  SiteContent,
   Skill,
 } from '../lib/types'
 
@@ -253,7 +254,7 @@ export const fallbackProjects: Project[] = [
   {
     title: 'Coding & Robotics Curriculum',
     slug: 'coding-robotics-curriculum',
-    excerpt: '12-week Python and robotics program aligned to Kenya\u2019s CBC STEM goals.',
+    excerpt: '12-week Python and robotics program aligned to Kenya’s CBC STEM goals.',
     description:
       'Developed a 12-week coding program adopted by schools, focusing on Python fundamentals and robotics with Arduino and Raspberry Pi. Curriculum designer and workshop facilitator.',
     tags: ['Education', 'Robotics', 'Python'],
@@ -261,6 +262,117 @@ export const fallbackProjects: Project[] = [
     date: '2025-01-01',
   },
 ]
+
+export const fallbackSiteContent: SiteContent = {
+  services: [
+    {
+      icon: 'Bug',
+      title: 'Web App Pentesting',
+      body: 'Manual + automated assessments mapped to OWASP Top 10. Clear, prioritized reports with reproducible steps.',
+    },
+    {
+      icon: 'Lock',
+      title: 'API Security Reviews',
+      body: 'Authentication, authorization, business-logic flaws, rate limiting, and broken object-level access checks.',
+    },
+    {
+      icon: 'Code2',
+      title: 'Web Development',
+      body: 'Production-ready Next.js, React, and Node apps. Headless CMS integrations, auth, payments, and clean SEO.',
+    },
+    {
+      icon: 'Smartphone',
+      title: 'Mobile Apps (Flutter)',
+      body: 'Cross-platform mobile apps in Flutter — from MVP to App Store / Play Store, with offline & ML on-device.',
+    },
+    {
+      icon: 'Cloud',
+      title: 'Cloud Hardening',
+      body: 'Azure, GitHub, and Linux baselines aligned to ISO 27001 / NIST CSF. Misconfiguration audits and remediation.',
+    },
+    {
+      icon: 'Search',
+      title: 'Bug Bounty & Recon',
+      body: 'External recon, attack-surface mapping, and creative chaining for public programs and private scopes.',
+    },
+    {
+      icon: 'Terminal',
+      title: 'Secure Development',
+      body: 'Threat modeling, secure code review, and CI gates that catch issues before they ship.',
+    },
+    {
+      icon: 'Shield',
+      title: 'Awareness & Training',
+      body: 'Cybersecurity workshops for teams and students — turning fundamentals into habits.',
+    },
+  ],
+  home: {
+    servicesHeading: {
+      eyebrow: 'What I do',
+      title: 'Practical security & engineering',
+      description:
+        'From reconnaissance to remediation — and from idea to launch — I help teams find real risk, ship clean code, and move faster.',
+    },
+    projectsHeading: {
+      eyebrow: 'Selected work',
+      title: 'Featured projects',
+      description: 'A small sample of recent security & engineering builds.',
+    },
+    blogHeading: {
+      eyebrow: 'From the blog',
+      title: 'Latest writeups & notes',
+      description: 'Bug-bounty notes, OWASP deep-dives, and lessons from the trenches.',
+    },
+    ctaTitle: 'Need a system tested or built?',
+    ctaDescription:
+      "I take on a small number of engagements each quarter — pentests, code reviews, security audits, and full-stack builds. Let's talk.",
+  },
+  about: {
+    skillsHeading: {
+      eyebrow: 'Tools & tech',
+      title: 'Skills',
+      description: 'Stacks, tools, and frameworks I use day-to-day.',
+    },
+    certsHeading: {
+      eyebrow: 'Credentials',
+      title: 'Certifications',
+      description: "Industry credentials I've earned.",
+    },
+    ctaTitle: 'Want to work together?',
+    ctaDescription:
+      "I'm available for freelance, consulting, contract work, and remote opportunities.",
+  },
+  projectsPage: {
+    heading: {
+      eyebrow: 'Selected work',
+      title: 'Projects',
+      description:
+        'A mix of security tooling, full-stack web apps, mobile builds, and educational projects.',
+    },
+  },
+  blogPage: {
+    heading: {
+      eyebrow: 'Notes & writeups',
+      title: 'Blog',
+      description: 'Bug-bounty learnings, OWASP deep-dives, and security engineering notes.',
+    },
+  },
+  contact: {
+    heading: {
+      eyebrow: 'Get in touch',
+      title: "Let's build something secure",
+      description:
+        'Available for freelance, consulting, contract work, and remote opportunities — security or full-stack development.',
+    },
+    openTo: [
+      'Freelance pentests & code reviews',
+      'Contract security engineering',
+      'Consulting & advisory',
+      'Remote opportunities',
+    ],
+  },
+  footerTagline: 'Security Consultant · Software Developer · Nairobi, Kenya',
+}
 
 export const fallbackPosts: Post[] = [
   {

@@ -1,62 +1,33 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Award, Briefcase, GraduationCap, Mail, MapPin, Quote } from 'lucide-react'
+import { ArrowRight, Award, Mail, MapPin, Quote } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import {
   fallbackCertifications,
-  fallbackEducation,
-  fallbackExperience,
   fallbackProfile,
+  fallbackSiteContent,
   fallbackSkills,
 } from '../data/profile'
-import {
-  getCertifications,
-  getEducation,
-  getExperience,
-  getProfile,
-  getSkills,
-} from '../lib/queries'
-import type {
-  CertificationEntry,
-  EducationEntry,
-  ExperienceEntry,
-  Profile,
-  Skill,
-} from '../lib/types'
-
-function formatPeriod(start: string, end?: string, current?: boolean) {
-  const fmt = (s: string) => {
-    const [year, month] = s.split('-')
-    if (!month) return year
-    const d = new Date(Number(year), Number(month) - 1)
-    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-  }
-  return `${fmt(start)} — ${current ? 'Present' : end ? fmt(end) : 'Present'}`
-}
+import { getCertifications, getProfile, getSiteContent, getSkills } from '../lib/queries'
+import type { CertificationEntry, Profile, SiteContent, Skill } from '../lib/types'
 
 export default function AboutPage() {
   const [profile, setProfile] = useState<Profile>(fallbackProfile)
   const [skills, setSkills] = useState<Skill[]>(fallbackSkills)
-  const [experience, setExperience] = useState<ExperienceEntry[]>(fallbackExperience)
-  const [education, setEducation] = useState<EducationEntry[]>(fallbackEducation)
   const [certs, setCerts] = useState<CertificationEntry[]>(fallbackCertifications)
+  const [content, setContent] = useState<SiteContent>(fallbackSiteContent)
 
   useEffect(() => {
     let cancelled = false
-    Promise.all([
-      getProfile(),
-      getSkills(),
-      getExperience(),
-      getEducation(),
-      getCertifications(),
-    ]).then(([p, s, ex, ed, c]) => {
-      if (cancelled) return
-      setProfile(p)
-      setSkills(s)
-      setExperience(ex)
-      setEducation(ed)
-      setCerts(c)
-    })
+    Promise.all([getProfile(), getSkills(), getCertifications(), getSiteContent()]).then(
+      ([p, s, c, sc]) => {
+        if (cancelled) return
+        setProfile(p)
+        setSkills(s)
+        setCerts(c)
+        setContent(sc)
+      },
+    )
     return () => {
       cancelled = true
     }
@@ -99,11 +70,7 @@ export default function AboutPage() {
       )}
 
       <section className="mt-12">
-        <SectionHeading
-          eyebrow="Tools & tech"
-          title="Skills"
-          description="Stacks, tools, and frameworks I use day-to-day."
-        />
+        <SectionHeading {...content.about.skillsHeading} />
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((skill) => (
             <article
@@ -129,71 +96,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-12">
-        <SectionHeading
-          eyebrow="Career"
-          title="Work experience"
-          description="Recent roles and what I shipped while I was there."
-        />
-        <ol className="relative mt-6 space-y-6 border-l border-border pl-6">
-          {experience.map((entry) => (
-            <li key={(entry._id ?? '') + entry.company} className="relative">
-              <span className="absolute -left-[33px] top-1 grid h-6 w-6 place-items-center rounded-full border border-border bg-bg-elev text-accent">
-                <Briefcase size={12} aria-hidden />
-              </span>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-lg font-semibold tracking-tight text-fg">
-                  {entry.role} <span className="text-fg-muted">· {entry.company}</span>
-                </h3>
-                <span className="font-mono text-xs text-fg-dim">
-                  {formatPeriod(entry.startDate, entry.endDate, entry.current)}
-                </span>
-              </div>
-              {entry.location && (
-                <p className="mt-0.5 text-sm text-fg-dim">{entry.location}</p>
-              )}
-              {entry.bullets.length > 0 && (
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-fg-muted marker:text-accent/60">
-                  {entry.bullets.map((b, i) => (
-                    <li key={i}>{b}</li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="mt-12">
-        <SectionHeading eyebrow="Academic" title="Education" />
-        <ol className="relative mt-6 space-y-6 border-l border-border pl-6">
-          {education.map((entry) => (
-            <li key={(entry._id ?? '') + entry.institution} className="relative">
-              <span className="absolute -left-[33px] top-1 grid h-6 w-6 place-items-center rounded-full border border-border bg-bg-elev text-accent">
-                <GraduationCap size={12} aria-hidden />
-              </span>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-lg font-semibold tracking-tight text-fg">
-                  {entry.degree}
-                </h3>
-                <span className="font-mono text-xs text-fg-dim">
-                  {formatPeriod(entry.startDate, entry.endDate)}
-                </span>
-              </div>
-              <p className="mt-0.5 text-sm text-fg-muted">{entry.institution}</p>
-              {entry.description && (
-                <p className="mt-2 text-sm text-fg-muted">{entry.description}</p>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="mt-12">
-        <SectionHeading
-          eyebrow="Credentials"
-          title="Certifications"
-          description="Industry credentials I've earned."
-        />
+        <SectionHeading {...content.about.certsHeading} />
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {certs.map((cert) => {
             const inner = (
@@ -231,11 +134,9 @@ export default function AboutPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">
-              Want to work together?
+              {content.about.ctaTitle}
             </h2>
-            <p className="mt-2 text-fg-muted">
-              I'm available for freelance, consulting, contract work, and remote opportunities.
-            </p>
+            <p className="mt-2 text-fg-muted">{content.about.ctaDescription}</p>
           </div>
           <Link
             to="/contact"

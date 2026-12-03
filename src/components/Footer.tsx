@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Github, Linkedin, Twitter, Mail, BookOpen, Shield } from 'lucide-react'
-import { fallbackProfile } from '../data/profile'
+import { fallbackProfile, fallbackSiteContent } from '../data/profile'
+import { getProfile, getSiteContent } from '../lib/queries'
+import type { Profile, SiteContent } from '../lib/types'
 
 const ICONS: Record<string, typeof Github> = {
   Github,
@@ -13,7 +16,22 @@ const ICONS: Record<string, typeof Github> = {
 
 export default function Footer() {
   const year = new Date().getFullYear()
-  const socials = fallbackProfile.socials
+  const [profile, setProfile] = useState<Profile>(fallbackProfile)
+  const [content, setContent] = useState<SiteContent>(fallbackSiteContent)
+
+  useEffect(() => {
+    let cancelled = false
+    Promise.all([getProfile(), getSiteContent()]).then(([p, c]) => {
+      if (cancelled) return
+      setProfile(p)
+      setContent(c)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const socials = profile.socials
 
   return (
     <footer className="mt-16 border-t border-border bg-bg-elev/40">
@@ -22,9 +40,7 @@ export default function Footer() {
           <p className="font-display text-base font-semibold text-fg">
             donald<span className="text-accent">.</span>kimtai
           </p>
-          <p className="text-sm text-fg-muted">
-            Security Consultant · Software Developer · Nairobi, Kenya
-          </p>
+          <p className="text-sm text-fg-muted">{content.footerTagline}</p>
         </div>
 
         <div className="flex items-center gap-1">

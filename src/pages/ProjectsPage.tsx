@@ -1,19 +1,21 @@
 import { useEffect, useMemo, useState } from 'react'
 import SectionHeading from '../components/SectionHeading'
 import ProjectCard from '../components/ProjectCard'
-import { fallbackProjects } from '../data/profile'
-import { getProjects } from '../lib/queries'
-import type { Project } from '../lib/types'
+import { fallbackProjects, fallbackSiteContent } from '../data/profile'
+import { getProjects, getSiteContent } from '../lib/queries'
+import type { Project, SiteContent } from '../lib/types'
 
 export default function ProjectsPage() {
   const [projects, setProjects] = useState<Project[]>(fallbackProjects)
+  const [content, setContent] = useState<SiteContent>(fallbackSiteContent)
   const [activeTag, setActiveTag] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    getProjects().then((p) => {
+    Promise.all([getProjects(), getSiteContent()]).then(([p, c]) => {
       if (cancelled) return
       setProjects(p)
+      setContent(c)
     })
     return () => {
       cancelled = true
@@ -33,11 +35,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="container-page py-10 sm:py-14">
-      <SectionHeading
-        eyebrow="Selected work"
-        title="Projects"
-        description="A mix of security tooling, full-stack web apps, mobile builds, and educational projects."
-      />
+      <SectionHeading {...content.projectsPage.heading} />
 
       {allTags.length > 0 && (
         <div className="mt-6 flex flex-wrap gap-2">

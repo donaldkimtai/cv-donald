@@ -99,3 +99,44 @@ export interface Post {
   tags?: string[]
   featured?: boolean
 }
+
+export interface SectionHeadingContent {
+  eyebrow?: string
+  title: string
+  description?: string
+}
+
+export interface ServiceItem {
+  /** lucide-react icon name (e.g. "Bug", "Lock", "Code2") */
+  icon: string
+  title: string
+  body: string
+}
+
+export interface SiteContent {
+  services: ServiceItem[]
+  home: {
+    servicesHeading: SectionHeadingContent
+    projectsHeading: SectionHeadingContent
+    blogHeading: SectionHeadingContent
+    ctaTitle: string
+    ctaDescription: string
+  }
+  about: {
+    skillsHeading: SectionHeadingContent
+    certsHeading: SectionHeadingContent
+    ctaTitle: string
+    ctaDescription: string
+  }
+  projectsPage: {
+    heading: SectionHeadingContent
+  }
+  blogPage: {
+    heading: SectionHeadingContent
+  }
+  contact: {
+    heading: SectionHeadingContent
+    openTo: string[]
+  }
+  footerTagline: string
+}

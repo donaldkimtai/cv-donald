@@ -6,6 +6,8 @@ import certification from './certification'
 import project from './project'
 import post from './post'
 import category from './category'
+import sectionHeading from './sectionHeading'
+import siteContent from './siteContent'
 
 export const schemaTypes = [
   profile,
@@ -16,4 +18,6 @@ export const schemaTypes = [
   project,
   post,
   category,
+  sectionHeading,
+  siteContent,
 ]

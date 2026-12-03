@@ -1,19 +1,21 @@
 import { useEffect, useMemo, useState } from 'react'
 import SectionHeading from '../components/SectionHeading'
 import PostCard from '../components/PostCard'
-import { fallbackPosts } from '../data/profile'
-import { getPosts } from '../lib/queries'
-import type { Post } from '../lib/types'
+import { fallbackPosts, fallbackSiteContent } from '../data/profile'
+import { getPosts, getSiteContent } from '../lib/queries'
+import type { Post, SiteContent } from '../lib/types'
 
 export default function BlogPage() {
   const [posts, setPosts] = useState<Post[]>(fallbackPosts)
+  const [content, setContent] = useState<SiteContent>(fallbackSiteContent)
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    getPosts().then((p) => {
+    Promise.all([getPosts(), getSiteContent()]).then(([p, c]) => {
       if (cancelled) return
       setPosts(p)
+      setContent(c)
     })
     return () => {
       cancelled = true
@@ -37,11 +39,7 @@ export default function BlogPage() {
 
   return (
     <div className="container-page py-10 sm:py-14">
-      <SectionHeading
-        eyebrow="Notes & writeups"
-        title="Blog"
-        description="Bug-bounty learnings, OWASP deep-dives, and security engineering notes."
-      />
+      <SectionHeading {...content.blogPage.heading} />
 
       {categories.length > 0 && (
         <div className="mt-6 flex flex-wrap gap-2">

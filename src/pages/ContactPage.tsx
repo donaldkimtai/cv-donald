@@ -1,7 +1,9 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Github, Linkedin, Mail, MapPin, Send, Twitter, BookOpen, Shield } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
-import { fallbackProfile } from '../data/profile'
+import { fallbackProfile, fallbackSiteContent } from '../data/profile'
+import { getProfile, getSiteContent } from '../lib/queries'
+import type { Profile, SiteContent } from '../lib/types'
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvgraovk'
 
@@ -19,6 +21,20 @@ type Status = 'idle' | 'loading' | 'success' | 'error'
 export default function ContactPage() {
   const [status, setStatus] = useState<Status>('idle')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [profile, setProfile] = useState<Profile>(fallbackProfile)
+  const [content, setContent] = useState<SiteContent>(fallbackSiteContent)
+
+  useEffect(() => {
+    let cancelled = false
+    Promise.all([getProfile(), getSiteContent()]).then(([p, c]) => {
+      if (cancelled) return
+      setProfile(p)
+      setContent(c)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -48,15 +64,9 @@ export default function ContactPage() {
     }
   }
 
-  const profile = fallbackProfile
-
   return (
     <div className="container-page py-10 sm:py-14">
-      <SectionHeading
-        eyebrow="Get in touch"
-        title="Let&rsquo;s build something secure"
-        description="Available for freelance, consulting, contract work, and remote opportunities — security or full-stack development."
-      />
+      <SectionHeading {...content.contact.heading} />
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.4fr]">
         <aside className="space-y-6">
@@ -101,10 +111,9 @@ export default function ContactPage() {
           <div className="rounded-xl border border-border bg-bg-card p-6">
             <h3 className="font-display text-base font-semibold text-fg">Currently open to</h3>
             <ul className="mt-4 space-y-2 text-sm text-fg-muted">
-              <li>• Freelance pentests & code reviews</li>
-              <li>• Contract security engineering</li>
-              <li>• Consulting & advisory</li>
-              <li>• Remote opportunities</li>
+              {content.contact.openTo.map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
             </ul>
           </div>
         </aside>

@@ -6,6 +6,8 @@ import type {
   Post,
   Profile,
   Project,
+  SectionHeadingContent,
+  SiteContent,
   Skill,
 } from './types'
 import {
@@ -15,6 +17,7 @@ import {
   fallbackPosts,
   fallbackProfile,
   fallbackProjects,
+  fallbackSiteContent,
   fallbackSkills,
 } from '../data/profile'
 
@@ -73,6 +76,16 @@ const POST_BY_SLUG_QUERY = /* groq */ `*[_type == "post" && slug.current == $slu
   tags, body
 }`
 
+const SITE_CONTENT_QUERY = /* groq */ `*[_type == "siteContent"][0]{
+  services[]{icon, title, body},
+  home{servicesHeading, projectsHeading, blogHeading, ctaTitle, ctaDescription},
+  about{skillsHeading, certsHeading, ctaTitle, ctaDescription},
+  projectsPage{heading},
+  blogPage{heading},
+  contact{heading, openTo},
+  footerTagline
+}`
+
 async function tryFetch<T>(query: string, params: Record<string, unknown> = {}): Promise<T | null> {
   if (!sanity || !sanityConfigured) return null
   try {
@@ -128,4 +141,48 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   const data = await tryFetch<Post>(POST_BY_SLUG_QUERY, { slug })
   if (data) return data
   return fallbackPosts.find((p) => p.slug === slug) ?? null
+}
+
+function mergeHeading(
+  a: SectionHeadingContent | null | undefined,
+  fallback: SectionHeadingContent,
+): SectionHeadingContent {
+  return a && a.title ? a : fallback
+}
+
+export async function getSiteContent(): Promise<SiteContent> {
+  const data = await tryFetch<Partial<SiteContent> | null>(SITE_CONTENT_QUERY)
+  const fb = fallbackSiteContent
+  if (!data) return fb
+
+  return {
+    services: data.services && data.services.length > 0 ? data.services : fb.services,
+    home: {
+      servicesHeading: mergeHeading(data.home?.servicesHeading, fb.home.servicesHeading),
+      projectsHeading: mergeHeading(data.home?.projectsHeading, fb.home.projectsHeading),
+      blogHeading: mergeHeading(data.home?.blogHeading, fb.home.blogHeading),
+      ctaTitle: data.home?.ctaTitle || fb.home.ctaTitle,
+      ctaDescription: data.home?.ctaDescription || fb.home.ctaDescription,
+    },
+    about: {
+      skillsHeading: mergeHeading(data.about?.skillsHeading, fb.about.skillsHeading),
+      certsHeading: mergeHeading(data.about?.certsHeading, fb.about.certsHeading),
+      ctaTitle: data.about?.ctaTitle || fb.about.ctaTitle,
+      ctaDescription: data.about?.ctaDescription || fb.about.ctaDescription,
+    },
+    projectsPage: {
+      heading: mergeHeading(data.projectsPage?.heading, fb.projectsPage.heading),
+    },
+    blogPage: {
+      heading: mergeHeading(data.blogPage?.heading, fb.blogPage.heading),
+    },
+    contact: {
+      heading: mergeHeading(data.contact?.heading, fb.contact.heading),
+      openTo:
+        data.contact?.openTo && data.contact.openTo.length > 0
+          ? data.contact.openTo
+          : fb.contact.openTo,
+    },
+    footerTagline: data.footerTagline || fb.footerTagline,
+  }
 }

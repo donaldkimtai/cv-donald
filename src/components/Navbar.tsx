@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, X, Shield } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -32,15 +32,16 @@ export default function Navbar() {
       <nav className="container-page flex h-16 items-center justify-between">
         <Link
           to="/"
-          className="group flex items-center gap-2 font-display text-base font-semibold tracking-tight"
+          className="group inline-flex items-center gap-[3px] font-mono text-[15px] font-medium tracking-tight text-fg transition-opacity duration-200 hover:opacity-80"
           aria-label="Donald Kimtai — home"
         >
-          <span className="grid h-8 w-8 place-items-center rounded-md border border-border bg-bg-elev text-accent transition-colors group-hover:border-accent">
-            <Shield size={16} aria-hidden />
-          </span>
-          <span className="text-fg">
+          <span className="inline-block overflow-hidden whitespace-nowrap animate-[typing_1.3s_steps(13,end)_forwards] motion-reduce:animate-none">
             donald<span className="text-accent">.</span>kimtai
           </span>
+          <span
+            aria-hidden
+            className="ml-0.5 h-[1.05em] w-[2px] translate-y-px animate-[cursor-blink_1s_step-end_1.3s_infinite] bg-accent motion-reduce:animate-none"
+          />
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
