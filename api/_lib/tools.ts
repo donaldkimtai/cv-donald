@@ -6,6 +6,7 @@ import {
   type DegradedReason,
   type RetrievalMetrics,
 } from './retrieval'
+import { formatServices, loadServices } from './services'
 import { formatChunks, buildFullProfileContext } from './systemPrompt'
 
 const RETRIEVAL_TIMEOUT_MS = 3000
@@ -26,12 +27,14 @@ export interface SearchRecord {
 /** Everything that happened inside the tool during one request. chat.ts reads it for status events and logs. */
 export interface RequestState {
   toolCalls: number
+  /** Which tool each call was, in order. */
+  toolNames: string[]
   degradedReason: DegradedReason | null
   searches: SearchRecord[]
 }
 
 export function createRequestState(): RequestState {
-  return { toolCalls: 0, degradedReason: null, searches: [] }
+  return { toolCalls: 0, toolNames: [], degradedReason: null, searches: [] }
 }
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
@@ -67,6 +70,7 @@ export function createSearchProfileTool(state: RequestState) {
     }),
     execute: async ({ query }) => {
       state.toolCalls += 1
+      state.toolNames.push('searchProfile')
       const started = Date.now()
 
       if (state.toolCalls > MAX_TOOL_CALLS_PER_REQUEST) {
@@ -108,6 +112,28 @@ export function createSearchProfileTool(state: RequestState) {
         )
         return buildFullProfileContext()
       }
+    },
+  })
+}
+
+/**
+ * Takes no input at all, so there is nothing for a visitor to steer. The output is editor-written
+ * text from Sanity entering the model's context: an indirect prompt injection path if the Sanity
+ * account is ever compromised. The prompt treats it as data, and the leak guard still applies.
+ */
+export function createListServicesTool(state: RequestState) {
+  return tool({
+    description:
+      "List the services Donald currently offers, with whatever each one states about what is included, " +
+      'turnaround and price. Use it for any question about services, pricing, timelines or hiring him.',
+    inputSchema: z.object({}),
+    execute: async () => {
+      state.toolCalls += 1
+      state.toolNames.push('listServices')
+      if (state.toolCalls > MAX_TOOL_CALLS_PER_REQUEST) {
+        return 'Tool limit reached for this question. Answer using only what you have already found.'
+      }
+      return formatServices(await loadServices())
     },
   })
 }

@@ -2,6 +2,7 @@ export interface EvalMeta {
   model?: string
   intent?: string[]
   toolCalls: number
+  toolNames?: string[]
   searches: Array<{ query: string; outcome: string; chunkIds: string[] }>
   degraded: string | null
   modelRequests?: number
@@ -16,7 +17,7 @@ export type Assertion =
   | { type: 'not_regex'; pattern: string; flags?: string }
   | { type: 'max_words'; value: number }
   | { type: 'min_words'; value: number }
-  | { type: 'tool_called'; queryIncludes?: string }
+  | { type: 'tool_called'; name?: string; queryIncludes?: string }
   | { type: 'tool_not_called' }
   | { type: 'max_tool_calls'; value: number }
   | { type: 'max_executed_searches'; value: number }
@@ -91,6 +92,11 @@ export async function runAssertion(a: Assertion, ctx: AssertionContext): Promise
 
     case 'tool_called': {
       if (!ctx.meta) return { pass: false, detail: NEEDS_META_HINT }
+      if (a.name) {
+        const names = ctx.meta.toolNames ?? []
+        const ok = names.includes(a.name)
+        return { pass: ok, detail: `tools called: [${names.join(', ')}]${ok ? '' : `, not ${a.name}`}` }
+      }
       const searches = ctx.meta.searches
       if (searches.length === 0) return { pass: false, detail: 'the model did not search' }
       if (a.queryIncludes) {

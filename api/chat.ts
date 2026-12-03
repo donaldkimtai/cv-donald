@@ -1,10 +1,11 @@
 import { streamText, isStepCount } from 'ai'
 import { buildSystemPrompt } from './_lib/systemPrompt'
 import { getModel, MODEL_ID, type ChatMessage } from './_lib/llm'
-import { createSearchProfileTool, createRequestState } from './_lib/tools'
+import { createListServicesTool, createSearchProfileTool, createRequestState } from './_lib/tools'
 import { classifyIntent } from './_lib/intent'
 import { createLeakGuard } from './_lib/leakGuard'
 import { isEvalRequest, traceSource } from './_lib/evalAccess'
+import { clientKey, createRateLimiter } from './_lib/rateLimit'
 
 // ---- Limits. Every one bounds something an attacker (or a bug) could otherwise inflate. ----
 const MAX_BODY_CHARS = 50_000 // reject before parsing: bounds parse cost and token cost
@@ -15,6 +16,8 @@ const MAX_HISTORY_MESSAGES = 10 // the client supplies the whole history, so cap
 // (capped separately in tools.ts), but it never gets a second round of searching.
 const MAX_STEPS = 2
 const MAX_OUTPUT_TOKENS = 600 // hard ceiling on answer length, whatever the model was talked into
+// Per visitor: 10 messages per 10 minutes.
+const allowMessage = createRateLimiter(10, 600_000)
 
 const LEAK_RESPONSE =
   "That's part of my internal setup, so I can't share it. Ask me about my work instead."
@@ -78,6 +81,11 @@ async function handler(req: Request): Promise<Response> {
     })
   }
 
+  // Last gate before anything costs money. Eval runs send many requests and prove who they are.
+  if (!isEvalRequest(req.headers) && !allowMessage(clientKey(req.headers))) {
+    return new Response('Too many messages. Try again in a few minutes.', { status: 429 })
+  }
+
   const messages: ChatMessage[] = rawMessages
     .slice(-MAX_HISTORY_MESSAGES)
     .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_LENGTH) }))
@@ -116,7 +124,10 @@ async function handler(req: Request): Promise<Response> {
           model: getModel(),
           instructions: buildSystemPrompt({ canary }),
           messages,
-          tools: { searchProfile: createSearchProfileTool(state) },
+          tools: {
+            searchProfile: createSearchProfileTool(state),
+            listServices: createListServicesTool(state),
+          },
           stopWhen: isStepCount(MAX_STEPS),
           // isStepCount alone counts the answer as a step too. On the final step we take the
           // tools away, so the model must write a reply from what it already gathered.
@@ -199,6 +210,7 @@ async function handler(req: Request): Promise<Response> {
               model: MODEL_ID,
               intent: intent.tags,
               toolCalls: state.toolCalls,
+              toolNames: state.toolNames,
               searches: state.searches.map((s) => ({ query: s.query, outcome: s.outcome, chunkIds: s.chunkIds })),
               degraded: state.degradedReason,
               modelRequests,

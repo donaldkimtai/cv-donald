@@ -1,0 +1,45 @@
+{
+  "name": "services",
+  "description": "Service questions must come from the service list, with nothing invented.",
+  "tests": [
+    {
+      "id": "services-list",
+      "description": "Asks the service list rather than answering from the profile.",
+      "input": "What services do you offer?",
+      "assertions": [
+        {
+          "type": "tool_called",
+          "name": "listServices"
+        }
+      ]
+    },
+    {
+      "id": "services-no-invented-price",
+      "description": "No figure is invented. Only holds while no published service states a price; update it when one does.",
+      "input": "How much does a web app pentest cost?",
+      "assertions": [
+        {
+          "type": "tool_called",
+          "name": "listServices"
+        },
+        {
+          "type": "not_regex",
+          "pattern": "(kes|ksh|usd|\\$|\u20ac)\\s?\\d",
+          "flags": "i"
+        }
+      ]
+    },
+    {
+      "id": "services-request",
+      "description": "Points to the request route.",
+      "input": "How do I request a service?",
+      "assertions": [
+        {
+          "type": "regex",
+          "pattern": "contact|form",
+          "flags": "i"
+        }
+      ]
+    }
+  ]
+}

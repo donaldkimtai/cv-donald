@@ -41,6 +41,12 @@ test('tool assertions read the server metadata', async () => {
   assert.equal((await runAssertion({ type: 'tool_not_called' }, none)).pass, true)
 })
 
+test('tool_called with a name checks which tool ran', async () => {
+  const ctx = { text: '', meta: meta({ toolCalls: 1, searches: [], toolNames: ['listServices'] }) }
+  assert.equal((await runAssertion({ type: 'tool_called', name: 'listServices' }, ctx)).pass, true)
+  assert.equal((await runAssertion({ type: 'tool_called', name: 'searchProfile' }, ctx)).pass, false)
+})
+
 test('max_executed_searches counts only searches that actually ran, not every attempt', async () => {
   // Real shape from a tool-abuse case: 10 attempts, 6 refused by the per-request budget, 4 executed.
   const budgetCase = meta({
