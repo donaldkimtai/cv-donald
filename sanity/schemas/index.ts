@@ -8,6 +8,7 @@ import post from './post'
 import category from './category'
 import sectionHeading from './sectionHeading'
 import siteContent from './siteContent'
+import service from './service'
 
 export const schemaTypes = [
   profile,
@@ -20,4 +21,5 @@ export const schemaTypes = [
   category,
   sectionHeading,
   siteContent,
+  service,
 ]

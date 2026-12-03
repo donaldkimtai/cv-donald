@@ -7,6 +7,7 @@ import type {
   Profile,
   Project,
   SectionHeadingContent,
+  Service,
   SiteContent,
   Skill,
 } from './types'
@@ -20,6 +21,7 @@ import {
   fallbackSiteContent,
   fallbackSkills,
 } from '../data/profile'
+import { SERVICES_QUERY, resolveServices } from './services'
 
 const PROFILE_QUERY = /* groq */ `*[_type == "profile"][0]{
   name,
@@ -77,7 +79,6 @@ const POST_BY_SLUG_QUERY = /* groq */ `*[_type == "post" && slug.current == $slu
 }`
 
 const SITE_CONTENT_QUERY = /* groq */ `*[_type == "siteContent"][0]{
-  services[]{icon, title, body},
   home{servicesHeading, projectsHeading, blogHeading, ctaTitle, ctaDescription},
   about{skillsHeading, certsHeading, ctaTitle, ctaDescription},
   projectsPage{heading},
@@ -150,13 +151,16 @@ function mergeHeading(
   return a && a.title ? a : fallback
 }
 
+export async function getServices(): Promise<Service[]> {
+  return resolveServices(await tryFetch<Service[]>(SERVICES_QUERY))
+}
+
 export async function getSiteContent(): Promise<SiteContent> {
   const data = await tryFetch<Partial<SiteContent> | null>(SITE_CONTENT_QUERY)
   const fb = fallbackSiteContent
   if (!data) return fb
 
   return {
-    services: data.services && data.services.length > 0 ? data.services : fb.services,
     home: {
       servicesHeading: mergeHeading(data.home?.servicesHeading, fb.home.servicesHeading),
       projectsHeading: mergeHeading(data.home?.projectsHeading, fb.home.projectsHeading),

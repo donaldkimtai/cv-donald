@@ -16,9 +16,9 @@ import Hero from '../components/Hero'
 import SectionHeading from '../components/SectionHeading'
 import ProjectCard from '../components/ProjectCard'
 import PostCard from '../components/PostCard'
-import { fallbackProfile, fallbackSiteContent } from '../data/profile'
-import { getPosts, getProfile, getProjects, getSiteContent } from '../lib/queries'
-import type { Post, Profile, Project, SiteContent } from '../lib/types'
+import { fallbackProfile, fallbackServices, fallbackSiteContent } from '../data/profile'
+import { getPosts, getProfile, getProjects, getServices, getSiteContent } from '../lib/queries'
+import type { Post, Profile, Project, Service, SiteContent } from '../lib/types'
 
 const SERVICE_ICONS: Record<string, LucideIcon> = {
   Bug,
@@ -36,16 +36,18 @@ export default function HomePage() {
   const [content, setContent] = useState<SiteContent>(fallbackSiteContent)
   const [projects, setProjects] = useState<Project[]>([])
   const [posts, setPosts] = useState<Post[]>([])
+  const [services, setServices] = useState<Service[]>(fallbackServices)
 
   useEffect(() => {
     let cancelled = false
-    Promise.all([getProfile(), getProjects(), getPosts(), getSiteContent()]).then(
-      ([p, pr, po, c]) => {
+    Promise.all([getProfile(), getProjects(), getPosts(), getSiteContent(), getServices()]).then(
+      ([p, pr, po, c, s]) => {
         if (cancelled) return
         setProfile(p)
         setProjects(pr)
         setPosts(po)
         setContent(c)
+        setServices(s)
       },
     )
     return () => {
@@ -64,11 +66,11 @@ export default function HomePage() {
       <section className="container-page py-12 sm:py-16">
         <SectionHeading {...content.home.servicesHeading} />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {content.services.map(({ icon, title, body }) => {
-            const Icon = SERVICE_ICONS[icon] ?? Shield
+          {services.map(({ slug, icon, title, summary }) => {
+            const Icon = SERVICE_ICONS[icon ?? ''] ?? Shield
             return (
               <article
-                key={title}
+                key={slug}
                 className="group rounded-xl border border-border bg-bg-card p-5 transition-colors hover:border-accent/40"
               >
                 <div className="grid h-10 w-10 place-items-center rounded-lg bg-accent/10 text-accent transition-colors group-hover:bg-accent/20">
@@ -77,7 +79,7 @@ export default function HomePage() {
                 <h3 className="mt-3 font-display text-base font-semibold tracking-tight text-fg">
                   {title}
                 </h3>
-                <p className="mt-1.5 text-sm text-fg-muted">{body}</p>
+                <p className="mt-1.5 text-sm text-fg-muted">{summary}</p>
               </article>
             )
           })}

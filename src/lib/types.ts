@@ -106,15 +106,22 @@ export interface SectionHeadingContent {
   description?: string
 }
 
-export interface ServiceItem {
-  /** lucide-react icon name (e.g. "Bug", "Lock", "Code2") */
-  icon: string
+export interface Service {
+  slug: string
   title: string
-  body: string
+  summary: string
+  /** lucide-react icon name (e.g. "Bug", "Lock", "Code2") */
+  icon?: string
+  description?: string
+  included?: string[]
+  excluded?: string[]
+  deliverables?: string[]
+  turnaround?: string
+  price?: string
+  order?: number
 }
 
 export interface SiteContent {
-  services: ServiceItem[]
   home: {
     servicesHeading: SectionHeadingContent
     projectsHeading: SectionHeadingContent

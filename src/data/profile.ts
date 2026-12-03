@@ -5,6 +5,7 @@ import type {
   Post,
   Profile,
   Project,
+  Service,
   SiteContent,
   Skill,
 } from '../lib/types'
@@ -263,49 +264,58 @@ export const fallbackProjects: Project[] = [
   },
 ]
 
+export const fallbackServices: Service[] = [
+  {
+    icon: 'Bug',
+    slug: 'web-app-pentesting',
+    title: 'Web App Pentesting',
+    summary: 'Manual + automated assessments mapped to OWASP Top 10. Clear, prioritized reports with reproducible steps.',
+  },
+  {
+    icon: 'Lock',
+    slug: 'api-security-reviews',
+    title: 'API Security Reviews',
+    summary: 'Authentication, authorization, business-logic flaws, rate limiting, and broken object-level access checks.',
+  },
+  {
+    icon: 'Code2',
+    slug: 'web-development',
+    title: 'Web Development',
+    summary: 'Production-ready Next.js, React, and Node apps. Headless CMS integrations, auth, payments, and clean SEO.',
+  },
+  {
+    icon: 'Smartphone',
+    slug: 'mobile-apps-flutter',
+    title: 'Mobile Apps (Flutter)',
+    summary: 'Cross-platform mobile apps in Flutter — from MVP to App Store / Play Store, with offline & ML on-device.',
+  },
+  {
+    icon: 'Cloud',
+    slug: 'cloud-hardening',
+    title: 'Cloud Hardening',
+    summary: 'Azure, GitHub, and Linux baselines aligned to ISO 27001 / NIST CSF. Misconfiguration audits and remediation.',
+  },
+  {
+    icon: 'Search',
+    slug: 'bug-bounty-recon',
+    title: 'Bug Bounty & Recon',
+    summary: 'External recon, attack-surface mapping, and creative chaining for public programs and private scopes.',
+  },
+  {
+    icon: 'Terminal',
+    slug: 'secure-development',
+    title: 'Secure Development',
+    summary: 'Threat modeling, secure code review, and CI gates that catch issues before they ship.',
+  },
+  {
+    icon: 'Shield',
+    slug: 'awareness-training',
+    title: 'Awareness & Training',
+    summary: 'Cybersecurity workshops for teams and students — turning fundamentals into habits.',
+  },
+]
+
 export const fallbackSiteContent: SiteContent = {
-  services: [
-    {
-      icon: 'Bug',
-      title: 'Web App Pentesting',
-      body: 'Manual + automated assessments mapped to OWASP Top 10. Clear, prioritized reports with reproducible steps.',
-    },
-    {
-      icon: 'Lock',
-      title: 'API Security Reviews',
-      body: 'Authentication, authorization, business-logic flaws, rate limiting, and broken object-level access checks.',
-    },
-    {
-      icon: 'Code2',
-      title: 'Web Development',
-      body: 'Production-ready Next.js, React, and Node apps. Headless CMS integrations, auth, payments, and clean SEO.',
-    },
-    {
-      icon: 'Smartphone',
-      title: 'Mobile Apps (Flutter)',
-      body: 'Cross-platform mobile apps in Flutter — from MVP to App Store / Play Store, with offline & ML on-device.',
-    },
-    {
-      icon: 'Cloud',
-      title: 'Cloud Hardening',
-      body: 'Azure, GitHub, and Linux baselines aligned to ISO 27001 / NIST CSF. Misconfiguration audits and remediation.',
-    },
-    {
-      icon: 'Search',
-      title: 'Bug Bounty & Recon',
-      body: 'External recon, attack-surface mapping, and creative chaining for public programs and private scopes.',
-    },
-    {
-      icon: 'Terminal',
-      title: 'Secure Development',
-      body: 'Threat modeling, secure code review, and CI gates that catch issues before they ship.',
-    },
-    {
-      icon: 'Shield',
-      title: 'Awareness & Training',
-      body: 'Cybersecurity workshops for teams and students — turning fundamentals into habits.',
-    },
-  ],
   home: {
     servicesHeading: {
       eyebrow: 'What I do',

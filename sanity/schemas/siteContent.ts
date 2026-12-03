@@ -6,27 +6,6 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
-      name: 'services',
-      title: 'Services (homepage grid)',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            defineField({
-              name: 'icon',
-              title: 'Icon (lucide-react name)',
-              type: 'string',
-              description: 'e.g. Bug, Lock, Code2, Smartphone, Cloud, Search, Terminal, Shield',
-            }),
-            defineField({ name: 'title', title: 'Title', type: 'string' }),
-            defineField({ name: 'body', title: 'Body', type: 'text', rows: 3 }),
-          ],
-          preview: { select: { title: 'title', subtitle: 'icon' } },
-        },
-      ],
-    }),
-    defineField({
       name: 'home',
       title: 'Home page',
       type: 'object',
