@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Hero from '../components/Hero'
+import AskMeBox from '../components/AskMeBox'
 import SectionHeading from '../components/SectionHeading'
 import ServiceCard from '../components/ServiceCard'
 import ProjectCard from '../components/ProjectCard'
@@ -41,6 +42,8 @@ export default function HomePage() {
   return (
     <>
       <Hero profile={profile} />
+
+      <AskMeBox />
 
       <section className="container-page py-12 sm:py-16">
         <SectionHeading {...content.home.servicesHeading} />

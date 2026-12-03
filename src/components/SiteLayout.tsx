@@ -4,10 +4,11 @@ import Navbar from './Navbar'
 import Footer from './Footer'
 import ScrollToTop from './ScrollToTop'
 import FloatingChat from './FloatingChat'
+import ChatProvider from '../chat/ChatProvider'
 
 export default function SiteLayout() {
   return (
-    <>
+    <ChatProvider>
       <Navbar />
       <main className="min-h-[calc(100vh-4rem)]">
         <ScrollToTop>
@@ -22,6 +23,6 @@ export default function SiteLayout() {
       </main>
       <Footer />
       <FloatingChat />
-    </>
+    </ChatProvider>
   )
 }
