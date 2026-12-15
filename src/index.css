@@ -46,29 +46,6 @@
     --dot: rgba(82, 82, 91, 0.18);
   }
 
-  /* Dark mode follows the device. Only the variables change, so components need no `dark:` classes. */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --dot: rgba(161, 161, 170, 0.14);
-      --color-bg: #0f0f11;
-      --color-bg-elev: #18181b;
-      --color-bg-card: #1c1c20;
-      --color-border: #33333a;
-      --color-border-subtle: #26262b;
-      --color-fg: #ededef;
-      --color-fg-muted: #a1a1aa;
-      --color-fg-dim: #8b8b94;
-      --color-accent: #34d399;
-      --color-accent-hover: #6ee7b7;
-      --color-accent-soft: rgba(52, 211, 153, 0.12);
-      --color-accent-2: #2dd4bf;
-      --color-on-accent: #052e22;
-      --color-amber: #fbbf24;
-      --color-danger: #f87171;
-    }
-  }
-
   html,
   body {
     background-color: var(--color-bg);

@@ -28,8 +28,7 @@ function contrast(a: string, b: string): number {
 }
 
 const light = block('@theme {')
-const darkOverrides = block('@media (prefers-color-scheme: dark)')
-const modes = { light, dark: { ...light, ...darkOverrides } }
+const modes = { light }
 
 const PAIRS = [
   ...['fg', 'fg-muted', 'fg-dim', 'accent', 'accent-2'].flatMap((fg) =>
@@ -39,8 +38,8 @@ const PAIRS = [
   ['on-accent', 'accent-hover'],
 ]
 
-test('there is a dark theme', () => {
-  assert.ok(Object.keys(darkOverrides).length > 5)
+test('the site is light-only: no dark override', () => {
+  assert.ok(!css.includes('prefers-color-scheme: dark'))
 })
 
 for (const [mode, colors] of Object.entries(modes)) {
