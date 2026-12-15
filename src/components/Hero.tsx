@@ -16,7 +16,7 @@ export default function Hero({ profile }: { profile: Profile }) {
       />
 
       <div className="container-page py-14 sm:py-20 lg:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
+        <div>
         <div className="flex flex-col gap-5">
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
             <span className="relative flex h-2 w-2">
@@ -78,19 +78,6 @@ export default function Hero({ profile }: { profile: Profile }) {
           </div>
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-sm items-center justify-center py-4 lg:mx-0 lg:justify-end">
-          <div
-            aria-hidden
-            className="absolute h-56 w-56 animate-[pulse-soft_4s_ease-in-out_infinite] rounded-full bg-accent/20 blur-3xl motion-reduce:animate-none sm:h-72 sm:w-72"
-          />
-          <img
-            src="/don.png"
-            alt={profile.name}
-            width={500}
-            height={500}
-            className="relative w-64 animate-[float-soft_6s_ease-in-out_infinite] drop-shadow-[0_20px_30px_rgba(4,120,87,0.28)] transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:animate-none sm:w-80"
-          />
-        </div>
         </div>
       </div>
     </section>
